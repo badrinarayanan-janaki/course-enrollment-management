@@ -1,6 +1,6 @@
 enrollment_id,student_name,email,course,fee_paid,status
-101,Arun,arun@example.com,Python,12000,Completed
-102,Meena,meena@example.com,Playwright,15000,Active
+101,Arun,arun@example.com,Python,11000,Completed
+102,Meena,meena@example.com,Playwright,1000,Completed
 103,Ravi,ravi@example.com,FastAPI,10000,Completed
 104,Badrinarayanan,badri@gmail.com,aws,11000,Active
 104,Badrinarayanan,badri@gmail.com,aws,11000,Active
@@ -15,3 +15,4 @@ enrollment_id,student_name,email,course,fee_paid,status
 116,Sriram,ram@gmail.com,gcp,11000,Active
 117,krishna,krish@gmail.com,gcp,11000,Active
 118,Aishwarya,aish@gmail.com,Playwright,11000,Active
+120,Shreya,shreya@gmail.com,Playwright,5000,Active
