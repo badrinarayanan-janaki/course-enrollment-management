@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,HTTPException
 
 app = FastAPI()
 
@@ -174,6 +174,9 @@ def replace_row_in_csv(file_path, enrollment_id, new_enrollment):
     """
     enrollment_id = str(enrollment_id)
 
+    if find_enrollment_by_id(enrollment_id) == {"enrollment not found"}:
+        raise HTTPException(status_code=404, detail="Enrollment ID not found.")
+
     # Validate before touching the file
     missing = [field for field in EDITABLE_FIELDS if field not in new_enrollment]
     if missing:
@@ -222,6 +225,9 @@ def patch_row_in_csv(file_path, enrollment_id, changes):
 
     if 'enrollment_id' in changes:
         return {"error": "enrollment_id cannot be changed."}
+
+    if find_enrollment_by_id(enrollment_id) == {"enrollment not found"}:
+        raise HTTPException(status_code=404, detail="Enrollment ID not found.")
 
     unknown = [key for key in changes if key not in EDITABLE_FIELDS]
     if unknown:
